@@ -1,0 +1,43 @@
+.footer {
+    background: #1a1a1a;
+    color: #ddd;
+    padding: 2rem;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+
+    h2 {
+        color: #ffdf6c;
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin: 1rem 0;
+
+        li a {
+            text-decoration: none;
+            color: #ddd;
+            transition: color 0.3s;
+
+            &:hover {
+                color: #ffdf6c;
+            }
+        }
+    }
+
+    .footer-copy {
+        font-size: 0.85rem;
+        color: #999;
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+}
