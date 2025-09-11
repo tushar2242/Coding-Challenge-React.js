@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, Filter, TrendingUp, BookOpen } from "lucide-react";
-import BookCard from "../component/BookCard";
-import useBookStore from "../features/book/book.service";
+import useBookStore from "../../features/book/book.service";
+import BookCard from "../../component/BookCard";
 
 export const sampleBooks = [
     {
@@ -97,19 +97,37 @@ const HomePage = () => {
         get,
     } = useBookStore();
 
+    // function dBounce(fn: (...args: any[]) => void, delay = 300) {
+    //     let timer: any;
+    //     return (...args: any[]) => {
+    //         clearTimeout(timer);
+    //         timer = setTimeout(() => {
+    //             fn(...args);
+    //         }, delay);
+    //     };
+    // }
     useEffect(() => {
         get.list();
-    }, [page, search]);
+    }, [page]);
 
 
-    function handleSearch() {
+    // const dbounceSearch = useMemo(
+    //     () =>
+    //         dBounce((value: any) => {
+    //             get.paginate({ search: value });
+    //         }, 300),
+    //     []
+    // );
 
+    function handleSearch(value: any) {
+        get.paginate({ search: value });
+        setSearchQuery(value);
     }
 
     return (
         <div className="homepage font-sans">
             {/* Hero Section */}
-            <div className="hero-section min-h-screen flex items-center justify-center relative bg-gradient-to-r from-purple-800 via-indigo-700 to-blue-600 text-white overflow-hidden">
+            <div className="hero-section flex items-center justify-center relative bg-gradient-to-r from-purple-800 via-indigo-700 to-blue-600 text-white overflow-hidden">
                 {/* Floating Shapes */}
                 <div className="absolute inset-0 -z-10">
                     <div className="absolute top-10 left-20 w-40 h-40 bg-pink-400 rounded-full blur-3xl opacity-30"></div>
@@ -137,7 +155,7 @@ const HomePage = () => {
                                 placeholder="Search for books, authors, genres..."
                                 className="flex-1 py-3 px-2 text-gray-800 focus:outline-none"
                                 value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
+                                onChange={(e) => handleSearch(e.target.value)}
                             />
                             <button className="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl font-semibold hover:scale-105 transition-all">
                                 Search
@@ -146,7 +164,7 @@ const HomePage = () => {
                     </div>
 
                     {/* Stats */}
-                    <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    {/* <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
                         <div className="p-6 rounded-2xl bg-white/10 backdrop-blur-md text-center shadow-lg hover:scale-105 transition">
                             <div className="text-3xl font-bold mb-2">10M+</div>
                             <div className="text-sm opacity-80">Books Available</div>
@@ -159,24 +177,24 @@ const HomePage = () => {
                             <div className="text-3xl font-bold mb-2">50K+</div>
                             <div className="text-sm opacity-80">New Releases</div>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </div>
 
             {/* Trending Section */}
-            <div className="content-section py-20 px-6 bg-gray-50">
+            <div className="content-section py-2 px-6 bg-gray-50">
                 <div className="container mx-auto">
                     {/* Section Header */}
-                    <div className="text-center mb-14">
+                    {/* <div className="text-center mb-14">
                         <div className="flex justify-center items-center gap-3 mb-4">
                             <TrendingUp className="w-8 h-8 text-purple-600" />
                             <h2 className="text-4xl font-bold text-gray-800">Trending Now</h2>
                         </div>
-                        <p className="text-gray-600 text-lg max-w-xl mx-auto">
+                        {/* <p className="text-gray-600 text-lg max-w-xl mx-auto">
                             Discover the most popular books that everyone is talking about
                             this month.
-                        </p>
-                    </div>
+                        </p> 
+                    </div> */}
 
                     {/* Book Grid */}
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">

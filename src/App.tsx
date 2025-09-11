@@ -1,8 +1,12 @@
 // App.jsx
 import { Routes, Route } from 'react-router-dom'
-import HomePage from './home'
-import BookDetail from './component/BookDetail'
 import HomeWrapper from './component/wrapper/HomeWrapper'
+import HomePage from './pages/home'
+import DetailPage from './pages/details'
+import FavoritesPage from './pages/favrouite'
+import BooksPage from './pages/books';
+import './styles/home.scss';
+import ContactPage from './pages/contact'
 
 
 function App() {
@@ -12,7 +16,10 @@ function App() {
 
 
         <Route path="/" element={<HomePage />} />
-        <Route path="/book/:id" element={<BookDetail />} />
+        <Route path="/books" element={<BooksPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/book/:id" element={<DetailPage />} />
+        <Route path="/favrouite" element={<FavoritesPage />} />
       </Routes>
     </HomeWrapper >
   )

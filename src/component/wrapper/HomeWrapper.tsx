@@ -6,7 +6,10 @@ const HomeWrapper = ({ children }: any) => {
     return (
         <>
             <Navbar></Navbar>
-            {children}
+            <div className="home-wrapper">
+
+                {children}
+            </div>
             <Footer />
         </>
     )

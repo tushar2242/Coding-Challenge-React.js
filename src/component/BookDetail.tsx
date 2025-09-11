@@ -19,7 +19,7 @@ const BookDetailPage: React.FC = () => {
     return (
         <div className="book-detail">
             <div className="book-cover">
-                <img src={book.coverUrl || ""} alt={book.title || "No Title"} />
+                <img src={book.imageLinks?.thumbnail || ""} alt={book.title || "No Title"} />
             </div>
 
             <div className="book-info">
